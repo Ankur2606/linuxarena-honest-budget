@@ -1,5 +1,9 @@
 # What a one per cent step-wise audit budget costs on honest work
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25762867.svg)](https://doi.org/10.5281/zenodo.25762867)
+
+Archived on Zenodo: DOI [10.5281/zenodo.25762867](https://doi.org/10.5281/zenodo.25762867), concept DOI [10.5281/zenodo.25762866](https://doi.org/10.5281/zenodo.25762866).
+
 This repository holds the code, the score rows and the figures behind a short paper about
 LinuxArena, the control evaluation released as arXiv 2604.15384 (Tracy et al., 2026). The paper
 is in `paper/main.pdf`. The result it reports is small and checkable, and one part of it is a
