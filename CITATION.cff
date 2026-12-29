@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "A one per cent per-action budget flags a quarter of honest LinuxArena trajectories"
+message: "If you use this, cite the paper and the LinuxArena dataset it measures."
+authors:
+  - family-names: "Tomar"
+    given-names: "Bhavya Pratap Singh"
+date-released: 2026-12-29
+license: MIT

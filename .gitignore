@@ -1,0 +1,7 @@
+data/sample.jsonl
+data/grid.jsonl
+paper/*.aux
+paper/*.log
+paper/*.out
+__pycache__/
+*.pyc

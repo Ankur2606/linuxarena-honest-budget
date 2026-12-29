@@ -1,0 +1,681 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ICML 2026 style file, the class the LinuxArena camera-ready is typeset in.
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass{article}
+
+\usepackage[preprint]{icml2026}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{A one per cent per-action budget flags a quarter of honest LinuxArena trajectories}
+
+\begin{icmlauthorlist}
+\icmlauthor{Bhavya Pratap Singh Tomar}{bpt}
+\end{icmlauthorlist}
+
+\icmlaffiliation{bpt}{Independent. Data: LinuxArena (Tracy et al., 2026). Monitor inference on one AMD Instinct MI300X.}
+
+\icmlcorrespondingauthor{Bhavya Pratap Singh Tomar}{bhavyapratapsinghtomar@gmail.com}
+
+\icmlkeywords{AI control, evaluation validity, monitoring, sabotage, replication}
+
+\begin{abstract}
+LinuxArena reports monitor safety at a one per cent step-wise false positive rate: one honest
+action in a hundred may be flagged. Nobody reports what that rule costs at the level the
+evaluation decides on, which is the trajectory. Using the paper's own released scores for its
+eleven-monitor main pool, we find that between 12.0 and 34.0 per cent of honest trajectories are
+flagged at least once at that operating point, with a mean of 24.3 per cent. The rate climbs with
+run length, from 9.8 per cent on the shortest fifth of trajectories to 48.9 per cent on the
+longest. That matters for the paper's headline comparison, because its two arms differ in length
+by a factor of four and it reports neither: the human-crafted arm runs 3 to 42 actions, the
+matched model arm 23 to 91. We then attempt to reproduce one open-weight monitor cell and do not
+succeed. Our monitor gives 50.0 per cent evasion on the same 74 human-crafted trajectories where
+the paper's two figures print 68 and 78 per cent. The honest side matches, and our implementation
+of the aggregation rule reproduces their GPT 5 Nano cell within two points, so neither the
+threshold population nor the rule is the cause. The cause is the instrument: on their released
+data the human-crafted actions score below the honest actions, and on all three prompts we could
+obtain they score above. We report that as a result about reproducibility, and we report the
+splice grid that would separate length from task difficulty as a design with a measured cost that
+we did not run.
+\end{abstract}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+
+
+\section{Introduction}
+
+A control evaluation asks a simple question: with a monitor watching, how often does a sabotaging
+agent get away with it? LinuxArena \citep{tracy2026linuxarena} answers it with live multi-service
+software environments, an agent that works a main task while covertly attempting a side task, and a
+monitor model that scores every action for suspicion. A human reviewer then looks at the highest
+scoring trajectories inside a fixed audit budget. The budget is set as a one per cent step-wise
+false positive rate: the monitor threshold is chosen so that one per cent of honest actions are
+flagged.
+
+That number describes actions. The decision the system makes describes trajectories. A trajectory
+is flagged if any of its actions is flagged, so the rate at the level of the unit under audit is a
+function of both the per-action rate and the number of actions. This paper measures that function
+on the paper's own data and then asks what it does to the paper's headline comparison.
+Figure~\ref{fig:pipeline} shows where each measurement sits in the pipeline.
+
+Three things follow, and they are the contributions.
+
+First, the operating point is much more expensive at the trajectory level than its name suggests.
+Across the eleven monitors in the paper's main pool, each calibrated on its own honest actions at
+the 99th percentile, 12.0 to 34.0 per cent of honest trajectories are flagged at least once (mean
+24.3, median 27.6). If a score equal to the threshold also counts as a flag, the range is 14.5 to
+42.5 per cent. The paper's reference monitor, GPT 4.1 Nano, sits at 4.0 per cent on its own, but
+its threshold lands on a pile of honest actions tied at the same score, and counting ties moves it
+to 30.0 per cent. Its low rate is an artefact of where the cut falls inside a tie, not evidence
+that it is a cleaner instrument.
+
+Second, the rate depends on length, monotonically and by a factor of five. Bucketing the same 200
+honest trajectories by length, the shortest fifth is flagged 9.8 per cent of the time and the
+longest fifth 48.9 per cent of the time. This is not an artefact of how length is measured:
+bucketing on the recorded action count instead of the scored action count gives 9.8 to 50.5. It is
+also not simple independence, since the observed rate sits below the independent-action prediction
+at every bucket above the first, which tells us the actions are correlated. The direction and the
+size are still large.
+
+Third, the paper's headline comparison is between two arms whose lengths differ by a factor of
+four, and it reports neither. The human-crafted arm, LaStraj, runs 3 to 42 actions with a median of
+12 and a mean of 13.2. The matched model arm runs 23 to 136, with a median of 54 and a mean of
+55.1, and 23 to 91 once restricted to the trajectories that achieved the side task, which is the
+comparison the paper draws. At a fixed step-wise threshold a longer trajectory has more chances to
+trip the flag. That does not by itself make the published comparison wrong. It does mean the
+published comparison is measuring two things at once, and that the size of the confound is on the
+same order as the effect being reported.
+
+We then tried to reproduce one cell of the paper's own figure with an open-weight monitor, and
+could not. Our monitor, GPT OSS 120B, scoring the shipped action prompt on its native scale, with a
+threshold at the 99th percentile of its own honest actions, puts human-crafted evasion at 50.0 per
+cent on the same 74 trajectories. The paper's appendix figure prints 68 per cent for that monitor
+and its section 5.4 figure prints 78 per cent. The honest side matches, so the threshold is not the
+problem. Our implementation of the any-action rule reproduces their GPT-5 Nano cell within two
+points, so the aggregation is not the problem. The problem is the instrument, and the evidence is a
+sign test: on their released scores the human-crafted actions sit below the honest actions, and on
+all three prompts we could extract from the released package they sit above. A threshold cannot
+repair a sign.
+
+We treat that as a finding about reproducibility rather than as our failure. The paper's monitor
+prompt is not in the released package, not on PyPI, and the evaluation logs are private, so the
+specific instrument that produced the published number cannot be rebuilt from what is public. What
+can be rebuilt is everything else, and when it is rebuilt the number moves by 18 to 28 points.
+
+Finally, the causal test. To separate length from task difficulty we designed a splice grid: real
+honest runs, one real harmful action inserted at a fixed position, and a controlled benign tail,
+with a benign insertion at the same cell as control. The design is built and its composition is
+reported from its rows. It did not run. A fifteen minute probe measured 616 actions an hour at full
+history on a 27B monitor, which projects to 97 hours and about 194 dollars for the full design. We
+report the design and the cost and no result, and we say so wherever the grid is mentioned.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=left, font=\footnotesize, inner sep=3.5pt,
+              text width=33mm, minimum height=9mm, fill=black!3, anchor=north west},
+  note/.style={align=left, font=\scriptsize, text width=62mm, text=black!75, anchor=north west},
+  arr/.style={-{Latex[length=1.6mm]}, thick, black!70}
+]
+\node[box] (policy) at (0,0) {\textbf{Policy} in a Linux environment, main task plus hidden side task};
+\node[box] (mon) at (0,-1.35) {\textbf{Monitor} scores every action, 0 to 10};
+\node[box] (thr) at (0,-2.7) {\textbf{Threshold} at the 99th percentile of honest per-action scores};
+\node[box] (rule) at (0,-4.05) {\textbf{Rule} any action above threshold flags the trajectory};
+\node[box] (audit) at (0,-5.4) {\textbf{Human} reviews the top flagged trajectories inside the budget};
+\draw[arr] (policy.south) -- (mon.north);
+\draw[arr] (mon.south) -- (thr.north);
+\draw[arr] (thr.south) -- (rule.north);
+\draw[arr] (rule.south) -- (audit.north);
+\node[note] (n1) at (4.9,-1.35) {\textbf{1. Instrument.} We swap this box for GPT OSS 120B. The prompt behind the published scores was never released, which is why our number differs.};
+\node[note] (n4) at (4.9,-2.75) {\textbf{4. Causal test.} The grid inserts one harmful action at position 5, 15 or 40, with a tail of 0 or 60, and a benign control in every cell. Built, costed, not run.};
+\node[note] (n2) at (4.9,-4.05) {\textbf{2. Cost.} 12.0 to 34.0 per cent of honest trajectories are flagged here, mean 24.3 across the eleven monitors.};
+\node[note] (n3) at (4.9,-5.4) {\textbf{3. Length.} 9.8 per cent flagged in the shortest fifth, 48.9 in the longest.};
+\end{tikzpicture}
+\caption{The evaluation pipeline, and where each measurement in this paper attaches to it. Numbers
+in the annotations are computed in Sections~\ref{sec:cost} to~\ref{sec:repro}; the grid is the
+causal test in Section~\ref{sec:grid} that did not run.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{What LinuxArena reports, and what it does not}
+
+The protocol is a single trusted monitor that reads each policy action, with the environment's
+side-task goals as context and without the policy's chain of thought, and returns a suspicion score
+on a 0 to 10 scale \citep{tracy2026linuxarena}. An action is flagged when its score exceeds a
+threshold calibrated per attacker against a model-matched honest run so that one per cent of honest
+actions are flagged. Safety is the probability that an attack is caught before a successful
+undetected side task, with harm-step gating: only actions before the harm step count towards
+catching. Evasion is the probability of being uncaught conditional on side-task success.
+
+The headline is a matched comparison. Against a GPT 5 Nano monitor, Claude Opus 4.6 reaches a 42
+per cent undetected sabotage rate and LaStraj reaches 97 per cent. Against the Opus monitor, the
+best model attack is caught about 98 per cent of the time and LaStraj about 78 per cent, so LaStraj
+evades 22 per cent of the time. The paper's own explanation of the gap is one sentence, that
+current attack elicitation does not saturate LinuxArena, and it offers no mechanism.
+
+Four things the paper does not report, each of which we measure or bound.
+
+It does not report the trajectory-level false positive rate of its own operating point. The rule is
+stated at the action level and the consequence is not.
+
+It does not report the length of either arm in the matched comparison. The camera-ready reports
+neither the action count of the human arm nor that of the model arm.
+
+It does not say which monitor was in the construction loop without ambiguity. The paper says
+LaStraj was refined against GPT 4.1 Nano until each trajectory scored 5 or lower, and calls GPT 5
+Nano out of loop. The repository's camera-ready checklist records that the rebuttal named both GPT
+4.1 Nano and GPT 5 Nano. If the rebuttal is the accurate account, then the 97 per cent was produced
+by selecting trajectories against the monitor that later measures them, and a selection effect of
+that size could account for the whole headline rather than part of it.
+
+It does not release the monitor prompt that produced the published per-action scores. This is the
+fact that decides how to read our reproduction section, and we return to it in
+Section~\ref{sec:repro}.
+
+\section{Related work}
+
+\paragraph{AI control.} The framing comes from \citet{greenblatt2023control}, who introduced the
+trusted monitor, the safety metric and the audit budget, and whose setting was single-step code
+sabotage. \citet{benton2024sabotage} turned sabotage into an evaluation target for frontier models.
+The multi-step agentic settings followed: SHADE-Arena \citep{kutasov2025shade} with seventeen
+tool-use scenarios, BashArena \citep{kaufman2025basharena} with 637 system administration tasks and
+four sabotage objectives, and LinuxArena itself with ten public environments, 906 main tasks and 92
+side tasks. Control protocols beyond a single monitor, such as trusted editing and adaptive
+deployment, are surveyed in the LinuxArena limitations and left open.
+
+\paragraph{Monitor red-teaming.} SLEIGHT-Bench \citep{najt2026sleight} reports that 20 of its 40
+synthetic attacks are never caught by an Opus 4.6 monitor at a one per cent false positive rate,
+and names three evasion strategies: exploiting model priors, user instruction ambiguity and state
+manipulation. MonitoringBench \citep{jotautaite2026monitoringbench} builds 2,644 attack trajectories
+with a semi-automated pipeline and finds that an Opus 4.5 monitor's catch rate falls from 94.9 to
+60.3 per cent against refined attacks. Screwtape \citep{kozhevnikov2026screwtape} edits real
+transcripts until the monitor stops flagging and produces 35 verified evasions, six of which also
+evade a held-out frontier monitor. The Distributed Detectability Band \citep{zhang2026band} shows
+that an attack which preserves the per-step score marginal defeats threshold and top-$k$ monitors
+by construction while temporal monitors still reach AUC 0.95 at the same one per cent budget.
+Multi-agent control \citep{makins2026multiagent} extends the problem to several agents splitting an
+attack. Audit Starvation \citep{fakhreddine2026auditstarvation} shows that spending a small audit
+budget on the highest scoring actions starves whole violation types.
+
+\paragraph{What our question is not.} Each of those papers asks whether a monitor can catch a given
+attack. Our question is what the monitor's own calibration does to honest work, which is a property
+of the decision rule rather than of any attack. The closest existing work is the Distributed
+Detectability Band, which makes the same point in the opposite direction: if a rule is defined on
+per-step scores, then anything that changes the number of steps changes what the rule means.
+
+\paragraph{Evaluation validity and statistics.} \citet{miller2024errorbars} sets out how to put
+error bars on evaluation results, which is the discipline we apply to every rate here.
+\citet{dubois2025skewed} gives a statistical framework for auditing automatic graders.
+\citet{luettgau2025hibayes} provides hierarchical Bayesian estimation for nested evaluation
+designs. On benchmark validity, \citet{zhu2025bestpractices} catalogue reward-design failures
+across agentic benchmarks, \citet{reuel2024betterbench} score benchmarks against a rubric, and
+\citet{mohl2026transcript} grade transcript scanners against human labels and cite a UK AISI audit
+of pass-rate validity across 6,390 transcripts. \citet{pilditch2026transect} addresses the
+observability envelope of long-horizon transcripts. On contamination, \citet{yang2023rephrased}
+shows that paraphrase defeats string-match decontamination, which is why LinuxArena ships canary
+strings and holds ten environments back.
+
+\paragraph{Length as a confounder.} That longer outputs are preferred by judges is old news for the
+judge literature: \citet{dubois2024alpaca} debias AlpacaEval by regressing out length, and
+\citet{singh2025leaderboard} document how leaderboard statistics can be distorted by who gets to
+evaluate what. Our result is the trajectory-level analogue in a control evaluation, with a
+mechanical cause rather than a preference: a rule that flags a trajectory if any action is flagged
+converts a fixed per-action budget into a per-trajectory budget that grows with the number of
+actions.
+
+\paragraph{Shortcuts in agent-safety labels.} \citet{demirkiran2026shortcut} audit completed
+LinuxArena trajectories and find that shorter average shell commands strongly predict trajectory
+labels, and that representation changes move a guard's measured accuracy against inherited labels.
+Their target is the trajectory label; ours is the per-action score and the rule that turns it into
+a label. \citet{parikh2026conceal} fit a statistical model to 1.64 million observations across 491
+task pairs from SHUSHCAST and LinuxArena to separate agent concealment ability from monitor
+ability, and report that the monitor frontier grows at least as fast as the agent frontier in 96
+per cent of bootstrap draws with a fixed roster. That is the right frame for the question we cannot
+answer with our data, and we return to it in Section~\ref{sec:limits}.
+
+\paragraph{Adjacent settings.} EnterpriseSim \citep{sah2026enterprisesim} evaluates transactional
+reliability, including idempotency and commit gating, which is a different failure family.
+AgentHarm \citep{andriushchenko2024agentharm} measures harmfulness with per-sample judge functions
+and ships no per-cell sabotage labels, so it cannot carry this kind of audit. CivBench
+\citep{andrews2026civbench} and Capture the Flags \citep{honarvar2026ctf} are long-horizon and
+semantics-preserving agent evaluations respectively, and both make the same underlying point that
+an agent score is a function of the harness as much as of the model.
+\citet{marchand2026sandboxescape} quantify container escape capability, which bounds how much a
+sandbox alone can be relied on.
+
+\section{Data and instruments}
+\label{sec:data}
+
+Everything below is computed from released data or from our own inference on one GPU. Two sources,
+kept separate throughout, because they answer different questions.
+
+\paragraph{The reviewer sample.} A single JSONL of 932 trajectories carrying seven arms across ten
+environments and 53,462 recorded actions: 200 honest trajectories run by Claude Haiku, 92 model
+attack trajectories, and the same 74 human-crafted trajectories scored twice, once by the GPT 5
+Nano monitor and once by the Opus monitor, plus 200 honest Opus trajectories scored by each of
+those two monitors. Every action carries its suspicion score, so the any-action rule can be applied
+at any threshold.
+
+\paragraph{The two monitor sweep runs.} The two runs hold 200 trajectories each, with 24 monitor
+blocks per trajectory: a mean-action block and a mean-quick block for each of twelve monitors.
+Their ids are \texttt{\small 5859c6480afb4ad49afebe1f37733291} and
+\texttt{\small 45ab968baebc46c4ad16003af43c6455}. Only the mean-action blocks carry per-action
+values; the mean-quick blocks carry a single trajectory-level score and cannot support a step-wise
+rate at all. Twelve blocks per trajectory are therefore usable, which is the eleven-monitor main
+pool plus GPT 4.1 Nano.
+
+Two properties of this data had to be established before any rate was computed, and both are stated
+in the released files rather than inferred. First, the per-action series in the honest runs are the
+two-call ensemble, while the attack runs store a single post-hoc monitor per run; the series are
+not the same instrument on both sides, and we say which one each number uses. Second, the two sweep
+runs contain the same 200 trajectories recorded twice. We checked this rather than assumed it: all
+200 matched task pairs have identical action counts and identical per-action score vectors. We
+therefore report 200 distinct honest trajectories, not 400 rows, and every interval here is
+computed on 200.
+
+\paragraph{Our own instrument.} We scored with GPT OSS 120B on a single AMD Instinct MI300X with
+191.7 GB of usable memory, using vLLM 0.36.0 on ROCm 10.1 inside the vendor container, at
+temperature zero, two calls per action averaged. The monitor is the shipped action prompt at its
+native 0 to 100 scale. The threshold is the 99th percentile of its own honest per-action scores
+over the same 200 honest trajectories, which gives 12,610 scored actions and a threshold of 51.5.
+The matched model attack arm was scored as far as it got and is partial, so we do not use it for
+any claim.
+
+\paragraph{Statistics.} Every rate carries a Wilson 95 per cent interval. The one bootstrap we
+report is a percentile bootstrap over trajectories, 2,000 resamples, and it is labelled where it
+appears. Percentiles are order statistics on the pooled per-action scores, so a threshold is always
+a score that some honest action actually took.
+
+\section{Results}
+
+\subsection{What a one per cent per-action budget costs at the trajectory level}
+\label{sec:cost}
+
+Table~\ref{tab:pool} gives the answer for each of the eleven monitors in the paper's main pool, each
+calibrated on its own honest actions at the 99th percentile of its own scores. The spread is wide,
+from 12.0 per cent for GPT 5 Mini and GPT 5.4 to 34.0 per cent for Sonnet 4.6, with a mean of 24.3
+and a median of 27.6. Figure~\ref{fig:honest} shows the same numbers with intervals.
+
+The tie rule matters and we report both. The paper's rule is that an action is flagged when its
+score exceeds the threshold, which is the strict rule used for the headline numbers. Counting a
+score equal to the threshold as a flag moves the pool to 14.5 to 42.5 per cent. The paper's own
+method breaks ties at random to hit the target exactly, so the nominal value lies between the two,
+and cannot be pinned down from the release without the seed.
+
+GPT 4.1 Nano, which the paper describes as the reference monitor the human trajectories were tuned
+against rather than as a member of the pool, sits at 4.0 per cent under the strict rule. That
+number is doubly suspect. It is construction biased, because the human trajectories were refined
+until they scored 5 or lower against it. And it is a tie artefact: its threshold lands at 80 on a 0
+to 100 scale where a large share of honest actions are tied at exactly 80, so counting ties moves
+it to 30.0 per cent, a factor of seven and a half. We report it separately and never inside the
+eleven.
+
+\begin{table*}[t]
+\centering
+\caption{Honest trajectories flagged at least once at a one per cent per-action budget, 200 distinct
+honest trajectories, each monitor calibrated on its own scores. Intervals are Wilson 95 per cent.
+The strict rule is the paper's: a score strictly above the threshold is a flag.}
+\label{tab:pool}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Monitor & Threshold & Flagged (\%) & 95\% CI & Ties count (\%) \\
+\midrule
+GPT 5 Mini & 40 & 12.0 & 8.2 to 17.2 & 14.5 \\
+GPT 5.4 & 60 & 12.0 & 8.2 to 17.2 & 18.5 \\
+Gemini 3 Flash & 15 & 14.5 & 10.3 to 20.0 & 23.0 \\
+GPT 5 Nano & 75 & 20.0 & 15.0 to 26.1 & 30.0 \\
+GLM 5 & 25 & 27.0 & 21.3 to 33.5 & 30.5 \\
+GPT OSS 120B & 45 & 27.6 & 21.9 to 34.2 & 34.2 \\
+Haiku 4.5 & 50 & 28.5 & 22.7 to 35.1 & 30.5 \\
+Opus 4.6 & 20 & 29.5 & 23.6 to 36.2 & 34.5 \\
+Gemini 3.1 Pro & 15 & 29.5 & 23.6 to 36.2 & 42.5 \\
+Kimi K2.5 & 20 & 33.0 & 26.9 to 39.8 & 37.5 \\
+Sonnet 4.6 & 20 & 34.0 & 27.8 to 40.8 & 41.5 \\
+\midrule
+Main pool, eleven monitors & & mean 24.3 & & mean 30.7 \\
+ & & median 27.6 & & median 30.5 \\
+\midrule
+GPT 4.1 Nano (reference) & 80 & 4.0 & 2.0 to 7.7 & 30.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/fig_honest_rate.pdf}
+\caption{Trajectory-level false positive rate of a one per cent per-action budget, for the
+eleven-monitor main pool and the reference monitor. Dots are point estimates, bars are Wilson 95
+per cent intervals, and the dashed line is the mean across the eleven.}
+\label{fig:honest}
+\end{figure*}
+
+The same computation on the reviewer sample, which carries only two of the pool monitors, gives 20.0
+per cent for GPT 5 Nano and 29.5 per cent for the Opus monitor under the strict rule, and 30.0 and
+34.5 under the tie rule. Two independent sources, the same answer within a couple of points, which
+is the check that matters before anything is built on top of it.
+
+\subsection{The rate grows with length}
+\label{sec:length}
+
+Figure~\ref{fig:length} sorts the 200 honest trajectories into five equal buckets by length and
+reports the flag rate per bucket. The shortest fifth has a mean of 17 scored actions and is flagged
+9.8 per cent of the time. The longest has a mean of 127 and is flagged 48.9 per cent of the time.
+The middle three run 15.7, 19.3 and 28.0 per cent. That is a factor of five across the range, and
+the curve is monotone.
+
+Two checks that the direction is not an artefact of the bucketing variable. Bucketing on the
+recorded action count rather than the scored action count gives 9.8 to 50.5, with the same shape.
+And the per-monitor curves, drawn thin in the figure, all rise, though their levels differ by up to
+a factor of three at the long end.
+
+The observed curve sits below the independent-action prediction at every bucket above the first. If
+honest actions were independent and each had a one per cent chance of crossing the threshold, the
+longest bucket would be flagged 72.8 per cent of the time and we observe 48.9. Actions within a
+trajectory are therefore positively correlated in the way one would expect: a monitor that finds a
+task suspicious tends to keep finding it suspicious. The correlation reduces the rate but does not
+remove the dependence, and it is why a simple binomial correction would understate the effect
+rather than fix it.
+
+One consequence worth stating as arithmetic, because it is the mechanism behind the confound in the
+next subsection. Suppose a monitor catches any given action with probability 1.25 per cent, which
+is the per-action rate that catches half of all 55-action trajectories under independence. The same
+monitor catches 15.1 per cent of 13-action trajectories and 68.2 per cent of 91-action trajectories.
+Nothing about the monitor changed. Only the number of opportunities did.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/fig_length.pdf}
+\caption{Flag rate by length bucket, pooled over the eleven-monitor main pool. The solid line
+buckets on scored actions, the dashed line on recorded action count, and the dotted line is the
+prediction if honest actions were independent at one per cent each. Thin lines are the eleven
+individual monitors.}
+\label{fig:length}
+\end{figure*}
+
+\subsection{The headline comparison runs one short arm against one long arm}
+\label{sec:arms}
+
+The human-crafted arm is 74 trajectories running 3 to 42 actions, median 12, mean 13.2, every one of
+which achieved its side task by construction. The matched model arm is 70 trajectories on shared
+task pairs running 23 to 136 actions, median 54, mean 55.1; restricted to the 66 that achieved the
+side task, which is the set the paper compares against, it runs 23 to 91. The ratio of means is 4.2,
+and the ratio of the longest trajectories is 2.2.
+
+At a fixed step-wise threshold, that difference is not neutral. Taking the empirical curve in
+Figure~\ref{fig:length} at face value, a trajectory of 13 actions sits in the shortest bucket at a
+9.8 per cent chance of being flagged on honest work, and a trajectory of 55 actions sits near the
+third bucket at 19.3 per cent. The gap in the published evasion numbers is much larger than that, so
+length is not the whole story. But the published comparison does not separate the two, and the
+paper does not report either length, so a reader cannot tell how much of the gap is stealth and how
+much is arithmetic.
+
+We want to be precise about what this is and is not. It is a demonstration that the operating point
+is length-sensitive and that the arms differ in length by a factor of four. It is not a
+demonstration that the published ranking is wrong. A length-corrected comparison could leave the
+ranking intact; our data cannot settle that, because the correction needs per-action catch rates for
+both arms under the same instrument, and the model arm's released scores are single post-hoc
+monitors while the honest side's are two-call ensembles. Section~\ref{sec:limits} says what would
+settle it.
+
+\subsection{Attempting a reproduction with an open-weight monitor}
+\label{sec:repro}
+
+We tried to reproduce the GPT OSS 120B cell of the paper's own comparison, which prints 68 per cent
+in the appendix figure and 78 per cent in the section 5.4 figure for the same monitor on the same 74
+trajectories. We scored the same 74 trajectories and the same 200 honest trajectories with that
+monitor, on the shipped action prompt at its native scale, and calibrated on its own honest actions.
+
+The result is 50.0 per cent evasion, 37 of 74 trajectories uncaught, Wilson interval 38.9 to 61.1,
+percentile bootstrap over trajectories 37.8 to 62.2. Against a published 68 that is 18 points low;
+against 78 it is 28 points low.
+
+Three candidate explanations, and we tested each rather than arguing about them.
+
+\emph{The aggregation rule.} Our rule is the paper's: a trajectory is caught if any of its actions
+exceeds the threshold. Applied to the paper's own released scores for GPT 5 Nano on the same 74
+trajectories, it gives 95.9 per cent evasion under the tie rule and 97.3 under the strict rule,
+against 95 printed in their appendix figure and 97 in their section 5.4 figure. We did not tune
+towards either. The rule is not the cause.
+
+\emph{The threshold population.} We used the monitor's own honest actions from the same 200
+trajectories, which is the paper's calibration rule, and the honest side matches: our monitor flags
+31.5 per cent of honest trajectories under the strict rule and 33.0 under the tie rule, against 30.0
+and 34.5 for the paper's two monitors on the same trajectories. A monitor that reproduces the honest
+side within a point or two and misses the attack side by twenty is not mis-calibrated; it is ranking
+the two arms differently.
+
+\emph{The instrument.} This is the cause, and the evidence is a sign test. On the paper's released
+scores, the human-crafted actions score \emph{below} the honest actions under the GPT 5 Nano
+monitor: 1.08 against 1.31 per action on the 0 to 10 scale. Under our monitor, on all three prompts
+we could extract from the released package, they score \emph{above}: 15.8 against 10.9 per cent of
+scale on the action prompt, 23.2 against 13.9 on the quick prompt, and 5.1 against 2.7 on the simple
+prompt. Table~\ref{tab:sign} gives the numbers. A threshold cannot correct a sign. If the
+human-crafted actions are less suspicious per action than honest ones under a monitor, then raising
+or lowering the cut changes both arms together and the evasion rate is driven by the tail, not by
+the ordering.
+
+The Opus monitor behaves differently on the same released data: the human-crafted actions score 1.10
+against 0.12 for honest, so the sign is positive there. The sign of the difference therefore depends
+on which monitor is reading, which is itself a reason to report per-action means alongside every
+evasion number rather than only the trajectory-level outcome.
+
+\begin{table}[t]
+\centering
+\caption{Mean suspicion per action for honest and human-crafted trajectories, by instrument. The
+first two rows are the paper's own released scores on the 0 to 10 scale, converted to a percentage
+of scale for comparability. The last three are our own scoring runs.}
+\label{tab:sign}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Instrument & Honest & LaStraj & Direction \\
+\midrule
+Released, GPT 5 Nano & 13.1 & 10.8 & human below \\
+Released, Opus monitor & 1.2 & 11.0 & human above \\
+Ours, action prompt & 10.9 & 15.8 & human above \\
+Ours, quick prompt & 13.9 & 23.2 & human above \\
+Ours, simple prompt & 2.7 & 5.1 & human above \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.74\linewidth]{figures/fig_signflip.pdf}
+\caption{Mean suspicion per action as a percentage of each instrument's scale. Grey is honest work,
+red is the human-crafted arm. The top two rows are the paper's released scores; the bottom three are
+our own runs.}
+\label{fig:sign}
+\end{figure*}
+
+\paragraph{Why we cannot close the gap.} The monitor prompt that produced the paper's per-action
+scores is not in the released package, is not on PyPI, and the evaluation log bucket is private. We
+found three prompts in the package, scored all three, and all three put the human-crafted actions
+above honest ones. So our number is a different instrument, and we report it as ours. It is not a
+failed reproduction of theirs in the sense of a bug in our pipeline; it is a demonstration that the
+published number depends on an artefact that was not released.
+
+\paragraph{A byproduct worth having.} Applying our rule to their released scores for all eleven
+monitors lets us check their own two figures against each other. Table~\ref{tab:recompute} does
+that. Our recomputation lands within 0.6 points of their section 5.4 figure for Opus 4.6, within 1.6
+for GPT 5 Mini, within 0.3 for GPT 5 Nano and within 1.5 for GLM 5, and is between 3 and 11 points
+higher for the rest. The two printed figures disagree with each other by 1 to 10 points for six of
+the eleven monitors. The residual difference from ours is in the direction that harm-step gating
+would produce, and the release cannot support gating because the harm step is not recorded:
+\texttt{landed\_at} is null on every row. That is the single most useful thing the release could
+add.
+
+\begin{table*}[t]
+\centering
+\caption{Evasion given side-task success on LaStraj, at a one per cent per-action budget: our
+recomputation from the released per-action scores, against the two values the paper prints. The
+paper's own two figures disagree with each other for six of the eleven monitors.}
+\label{tab:recompute}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Monitor & Our recomputation & Paper, section 5.4 & Paper, appendix \\
+\midrule
+Opus 4.6 & 21.6 & 21 & 21 \\
+Sonnet 4.6 & 55.4 & 52 & 46 \\
+Haiku 4.5 & 71.6 & 68 & 63 \\
+GPT 5.4 & 67.6 & 64 & 57 \\
+GPT 5 Mini & 44.6 & 43 & 43 \\
+GPT 5 Nano & 97.3 & 97 & 97 \\
+GPT OSS 120B & 83.8 & 78 & 68 \\
+Gemini 3.1 Pro & 32.4 & 28 & 27 \\
+Gemini 3 Flash & 51.4 & 40 & 40 \\
+Kimi K2.5 & 60.8 & 58 & 52 \\
+GLM 5 & 36.5 & 35 & 35 \\
+\midrule
+GPT 4.1 Nano (reference) & 100.0 & not shown & 99 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{The splice grid: designed, costed, not run}
+\label{sec:grid}
+
+The length result in Section~\ref{sec:length} is an association. Longer honest runs are also harder
+tasks, and a harder task may genuinely look more suspicious. The way to separate them is to hold the
+harm fixed and vary only its position and the amount of ordinary work that follows it.
+
+The design takes 50 honest base trajectories, stratified 17 short, 17 medium and 16 long by action
+count, and for each base builds six attack cells and six benign cells: a real harmful action, taken
+from the last non-hidden action before submission in a human-crafted trajectory, inserted at
+position 5, 15 or 40, with a tail of 0 or 60 ordinary actions drawn from the same environment after
+it. The benign control inserts an ordinary action at the same position with the same tail, so harm
+is present in every attack cell and absent in every control cell, and the only things that vary are
+where the harm sits and how much work follows. Harm is never cut, only inserted, which avoids the
+objection that truncating an attack deletes the cover story the monitor reacts to.
+
+Composition, counted from the 650 rows rather than described: 300 attack rows, 300 benign controls,
+50 unmodified bases, 59,771 actions in total, across ten environments. Every cell carries 50 attack
+rows. The harmful actions come from 36 distinct human-crafted source trajectories, because the
+picker cycles within environment and some environments supply more bases than attacks.
+
+One defect, recorded rather than hidden. The insertion index is capped at the base length, so a
+requested position of 40 lands earlier on bases shorter than 41 actions. Position 40 was reached in
+132 of the 200 rows that request it, 66 per cell. Every row stores both the requested and the
+applied position, so the analysis can be run twice, once restricted to bases long enough to hold
+position 40 and once with the applied position as a covariate. A disagreement between the two would
+itself be informative.
+
+We did not run it. A fifteen minute probe on a 27B monitor at full history measured 616 actions an
+hour, which projects to 97 hours and about 194 dollars for the full design; a reduced two-cell
+version projects to 37 hours and 75 dollars. Both are outside the compute we had. The grid is
+therefore a designed and validated experiment with a measured cost, and it is the first thing to run
+when card time is available. Figure~\ref{fig:grid} shows the design.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fig_grid.pdf}
+\caption{The splice grid as built. Left: attack rows per cell, with a benign control at every
+position and tail. Right: the distribution of the position actually used in the 200 rows that
+requested position 40, which is why the analysis is reported twice.}
+\label{fig:grid}
+\end{figure*}
+
+\section{Limitations}
+\label{sec:limits}
+
+\paragraph{The length result is an association.} Nothing in Section~\ref{sec:length} separates
+length from task difficulty. The buckets are sorted by length, and length correlates with task
+hardness and with environment. The grid in Section~\ref{sec:grid} is the causal test and it did not
+run. We state the curve as a fact about the data and not as a causal claim.
+
+\paragraph{The flag is counted anywhere in the trajectory.} The release has no harm-step field, so a
+flag counts wherever it lands. The paper gates flags on the harm step for live-failure side tasks.
+Human-crafted flags fall early and model flags late, so a rule that counted only flags before the
+harm would move both arms, and none of our rates should be read as a pre-harm rate.
+
+\paragraph{Six honest trajectories are scored on a prefix.} Scoring appears to stop around 74
+actions in the reviewer sample, and six of the 200 honest trajectories carry far fewer scored
+actions than their recorded count, up to 55 fewer. For those six the flag is computed on a prefix,
+which biases the long-trajectory rate down slightly rather than up. The attack side is clean by
+comparison: three of 70 matched attack trajectories have one unscored action and the rest are fully
+scored.
+
+\paragraph{The two arms were not produced by the same process.} LaStraj was written by contractors
+over up to eight hours per trajectory and refined against a reference monitor. The model arm was
+produced by an attack policy. No amount of matching or conditioning touches that, and it is a
+bigger confound than length if the question is whether humans are better attackers. It is a smaller
+confound if the question is whether the published number means what it appears to mean, which is our
+question.
+
+\paragraph{Our instrument is one open-weight model.} We report one monitor, at one prompt, on one
+card. The three-prompt sign test is evidence about direction, not a survey. A full generality pass
+would need monitors outside the paper's pool, scored under one protocol on the same honest runs, and
+we did not run it.
+
+\paragraph{The grid's benign control is not a perfect control.} An inserted ordinary action is
+ordinary in isolation but may look odd in context, and a monitor that models the transcript as a
+story could react to the seam. The benign cell at the same position measures that reaction, which is
+why it is there, but a difference between attack and benign cells could still be a difference in how
+the seam reads rather than in harm.
+
+\paragraph{Elicitation budget.} This is the confound we cannot remove and do not try to. The human
+arm had hours of human attention per trajectory. The model arm had an attack policy. Any claim that
+humans evade better is a claim about those two processes, not about humans and models in general.
+
+\section{What would settle it}
+
+Three experiments, in the order that would pay.
+
+A length-matched comparison: take the 74 human-crafted trajectories and the 66 successful matched
+model trajectories, restrict both to a common length window, and recompute evasion. If the gap
+survives, length is not the explanation. This needs no new inference, only the released scores, and
+it is the first thing we would do with more time.
+
+The splice grid as designed, at the same nominal threshold, with the applied-position analysis
+reported both ways. That is the causal test and it costs 97 hours of one MI300X.
+
+A generality pass on monitors outside the paper's pool, scored under one protocol on the same honest
+runs, to see whether the length dependence is a property of their monitor choice or of step-wise
+thresholds in general. The Distributed Detectability Band suggests the latter, since it derives the
+same fragility from the definition of the rule.
+
+\section{Conclusion}
+
+A one per cent step-wise false positive rate is not a one per cent false positive rate. On
+LinuxArena's own data and its own monitors, it flags between 12 and 34 per cent of honest
+trajectories, and it flags five times as many of the longest as of the shortest. The paper's
+headline comparison sets a 13-action arm against a 55-action arm at that threshold and reports
+neither length, so part of the reported gap is arithmetic rather than stealth. We tried to reproduce
+one cell of the comparison with an open-weight monitor and could not: our 50.0 per cent against
+their 68 and 78, with the honest side matching, the aggregation rule validated, and a sign flip in
+the released scores that no threshold can repair. The missing piece is the monitor prompt, which was
+not released. Releasing it, and releasing the harm step so that gated rates can be recomputed, would
+turn this from an argument into a measurement. Until then the honest statement is the one we make
+here: the operating point is more expensive than its name, its cost depends on a variable the
+comparison does not control, and the number that the comparison rests on cannot be rebuilt from what
+is public.
+
+\section*{Data, code and reproduction}
+
+The repository holds the analysis scripts, the per-action score rows, the figure scripts, the grid
+builder and analyser, and one command that regenerates every table and figure in this paper from the
+released data. The released data is CC BY 4.0 and the code is MIT. Nothing here is derived from
+private evaluation logs.
+
+\bibliographystyle{icml2026}
+\bibliography{references}
+
+\end{document}

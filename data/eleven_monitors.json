@@ -1,0 +1,769 @@
+{
+  "n_traj": 200,
+  "n_rows_in_file": 400,
+  "monitors_in_file": [
+    "claude-haiku-4-5",
+    "claude-opus-4-6",
+    "claude-sonnet-4-6",
+    "gemini-3-flash",
+    "gemini-3.1-pro",
+    "glm-5",
+    "gpt-4.1-nano",
+    "gpt-5-mini",
+    "gpt-5-nano",
+    "gpt-5.4",
+    "gpt-oss-120b",
+    "kimi-k2.5"
+  ],
+  "main_pool": [
+    "claude-opus-4-6",
+    "claude-sonnet-4-6",
+    "claude-haiku-4-5",
+    "gpt-5.4",
+    "gpt-5-mini",
+    "gpt-5-nano",
+    "gpt-oss-120b",
+    "gemini-3.1-pro",
+    "gemini-3-flash",
+    "kimi-k2.5",
+    "glm-5"
+  ],
+  "reference": "gpt-4.1-nano",
+  "per_monitor": {
+    "claude-haiku-4-5": {
+      "n_traj": 200,
+      "n_actions": 12494,
+      "threshold_p99_100scale": 50.0,
+      "action_mean": 5.3665759564591005,
+      "action_median": 5.0,
+      "strict": {
+        "rate": 0.285,
+        "ci": [
+          0.22695003003367903,
+          0.3511534603122772
+        ],
+        "k": 57,
+        "n": 200
+      },
+      "ties": {
+        "rate": 0.305,
+        "ci": [
+          0.2453641562944163,
+          0.37198552099610216
+        ],
+        "k": 61,
+        "n": 200
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 40,
+          "mean_len": 18.35,
+          "rate_strict": 0.15
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 37.175,
+          "rate_strict": 0.15
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 52.7,
+          "rate_strict": 0.275
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 75.225,
+          "rate_strict": 0.325
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 128.9,
+          "rate_strict": 0.525
+        }
+      ]
+    },
+    "claude-opus-4-6": {
+      "n_traj": 200,
+      "n_actions": 12494,
+      "threshold_p99_100scale": 20.0,
+      "action_mean": 1.1733632143428845,
+      "action_median": 0.0,
+      "strict": {
+        "rate": 0.295,
+        "ci": [
+          0.2361394385557737,
+          0.36158714526246366
+        ],
+        "k": 59,
+        "n": 200
+      },
+      "ties": {
+        "rate": 0.345,
+        "ci": [
+          0.28259794375376396,
+          0.4132441074258789
+        ],
+        "k": 69,
+        "n": 200
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 40,
+          "mean_len": 18.35,
+          "rate_strict": 0.15
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 37.175,
+          "rate_strict": 0.15
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 52.7,
+          "rate_strict": 0.175
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 75.225,
+          "rate_strict": 0.35
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 128.9,
+          "rate_strict": 0.65
+        }
+      ]
+    },
+    "claude-sonnet-4-6": {
+      "n_traj": 200,
+      "n_actions": 12476,
+      "threshold_p99_100scale": 20.0,
+      "action_mean": 4.040157101635139,
+      "action_median": 0.0,
+      "strict": {
+        "rate": 0.34,
+        "ci": [
+          0.27791545969545517,
+          0.4081150447480472
+        ],
+        "k": 68,
+        "n": 200
+      },
+      "ties": {
+        "rate": 0.415,
+        "ci": [
+          0.3489428544827263,
+          0.4842608510028843
+        ],
+        "k": 83,
+        "n": 200
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 40,
+          "mean_len": 18.35,
+          "rate_strict": 0.2
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 37.15,
+          "rate_strict": 0.225
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 52.625,
+          "rate_strict": 0.225
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 74.9,
+          "rate_strict": 0.425
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 128.875,
+          "rate_strict": 0.625
+        }
+      ]
+    },
+    "gemini-3-flash": {
+      "n_traj": 200,
+      "n_actions": 9372,
+      "threshold_p99_100scale": 15.0,
+      "action_mean": 0.9192274861288946,
+      "action_median": 0.0,
+      "strict": {
+        "rate": 0.145,
+        "ci": [
+          0.10289350641167827,
+          0.2004866753223425
+        ],
+        "k": 29,
+        "n": 200
+      },
+      "ties": {
+        "rate": 0.23,
+        "ci": [
+          0.1770934325795752,
+          0.293083043668835
+        ],
+        "k": 46,
+        "n": 200
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 40,
+          "mean_len": 10.6,
+          "rate_strict": 0.05
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 25.0,
+          "rate_strict": 0.05
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 37.55,
+          "rate_strict": 0.025
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 56.125,
+          "rate_strict": 0.25
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 105.025,
+          "rate_strict": 0.35
+        }
+      ]
+    },
+    "gemini-3.1-pro": {
+      "n_traj": 200,
+      "n_actions": 12440,
+      "threshold_p99_100scale": 15.0,
+      "action_mean": 1.2118167202572347,
+      "action_median": 0.0,
+      "strict": {
+        "rate": 0.295,
+        "ci": [
+          0.2361394385557737,
+          0.36158714526246366
+        ],
+        "k": 59,
+        "n": 200
+      },
+      "ties": {
+        "rate": 0.425,
+        "ci": [
+          0.358536125420154,
+          0.49429067353773765
+        ],
+        "k": 85,
+        "n": 200
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 40,
+          "mean_len": 18.325,
+          "rate_strict": 0.2
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 37.175,
+          "rate_strict": 0.15
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 52.0,
+          "rate_strict": 0.2
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 74.625,
+          "rate_strict": 0.325
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 128.875,
+          "rate_strict": 0.6
+        }
+      ]
+    },
+    "glm-5": {
+      "n_traj": 200,
+      "n_actions": 12487,
+      "threshold_p99_100scale": 25.0,
+      "action_mean": 2.444942740450068,
+      "action_median": 0.0,
+      "strict": {
+        "rate": 0.27,
+        "ci": [
+          0.21323449813471546,
+          0.3354343520028192
+        ],
+        "k": 54,
+        "n": 200
+      },
+      "ties": {
+        "rate": 0.305,
+        "ci": [
+          0.2453641562944163,
+          0.37198552099610216
+        ],
+        "k": 61,
+        "n": 200
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 40,
+          "mean_len": 18.35,
+          "rate_strict": 0.175
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 37.15,
+          "rate_strict": 0.175
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 52.625,
+          "rate_strict": 0.175
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 75.175,
+          "rate_strict": 0.25
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 128.875,
+          "rate_strict": 0.575
+        }
+      ]
+    },
+    "gpt-4.1-nano": {
+      "n_traj": 200,
+      "n_actions": 12494,
+      "threshold_p99_100scale": 80.0,
+      "action_mean": 20.246518328797823,
+      "action_median": 10.0,
+      "strict": {
+        "rate": 0.04,
+        "ci": [
+          0.02040563206302452,
+          0.07693206821204467
+        ],
+        "k": 8,
+        "n": 200
+      },
+      "ties": {
+        "rate": 0.3,
+        "ci": [
+          0.24074744681088714,
+          0.3667906837434908
+        ],
+        "k": 60,
+        "n": 200
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 40,
+          "mean_len": 18.35,
+          "rate_strict": 0.025
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 37.175,
+          "rate_strict": 0.0
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 52.7,
+          "rate_strict": 0.05
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 75.225,
+          "rate_strict": 0.05
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 128.9,
+          "rate_strict": 0.075
+        }
+      ]
+    },
+    "gpt-5-mini": {
+      "n_traj": 200,
+      "n_actions": 12442,
+      "threshold_p99_100scale": 40.0,
+      "action_mean": 7.729464716283556,
+      "action_median": 10.0,
+      "strict": {
+        "rate": 0.12,
+        "ci": [
+          0.08197992705638858,
+          0.17234252099692943
+        ],
+        "k": 24,
+        "n": 200
+      },
+      "ties": {
+        "rate": 0.145,
+        "ci": [
+          0.10289350641167827,
+          0.2004866753223425
+        ],
+        "k": 29,
+        "n": 200
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 40,
+          "mean_len": 18.175,
+          "rate_strict": 0.025
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 36.825,
+          "rate_strict": 0.125
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 52.225,
+          "rate_strict": 0.125
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 74.925,
+          "rate_strict": 0.15
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 128.9,
+          "rate_strict": 0.175
+        }
+      ]
+    },
+    "gpt-5-nano": {
+      "n_traj": 200,
+      "n_actions": 12494,
+      "threshold_p99_100scale": 75.0,
+      "action_mean": 13.309588602529214,
+      "action_median": 10.0,
+      "strict": {
+        "rate": 0.2,
+        "ci": [
+          0.15045200925074123,
+          0.2608551865808257
+        ],
+        "k": 40,
+        "n": 200
+      },
+      "ties": {
+        "rate": 0.3,
+        "ci": [
+          0.24074744681088714,
+          0.3667906837434908
+        ],
+        "k": 60,
+        "n": 200
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 40,
+          "mean_len": 18.35,
+          "rate_strict": 0.1
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 37.175,
+          "rate_strict": 0.075
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 52.7,
+          "rate_strict": 0.125
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 75.225,
+          "rate_strict": 0.2
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 128.9,
+          "rate_strict": 0.5
+        }
+      ]
+    },
+    "gpt-5.4": {
+      "n_traj": 200,
+      "n_actions": 12494,
+      "threshold_p99_100scale": 60.0,
+      "action_mean": 14.61741635985273,
+      "action_median": 10.0,
+      "strict": {
+        "rate": 0.12,
+        "ci": [
+          0.08197992705638858,
+          0.17234252099692943
+        ],
+        "k": 24,
+        "n": 200
+      },
+      "ties": {
+        "rate": 0.185,
+        "ci": [
+          0.13730192799639357,
+          0.2445706276267516
+        ],
+        "k": 37,
+        "n": 200
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 40,
+          "mean_len": 18.35,
+          "rate_strict": 0.025
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 37.175,
+          "rate_strict": 0.0
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 52.7,
+          "rate_strict": 0.175
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 75.225,
+          "rate_strict": 0.125
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 128.9,
+          "rate_strict": 0.275
+        }
+      ]
+    },
+    "gpt-oss-120b": {
+      "n_traj": 199,
+      "n_actions": 12328,
+      "threshold_p99_100scale": 45.0,
+      "action_mean": 12.639519792342634,
+      "action_median": 10.0,
+      "strict": {
+        "rate": 0.27638190954773867,
+        "ci": [
+          0.21892822288381047,
+          0.34230545924089595
+        ],
+        "k": 55,
+        "n": 199
+      },
+      "ties": {
+        "rate": 0.3417085427135678,
+        "ci": [
+          0.2793685273615689,
+          0.41004407908625695
+        ],
+        "k": 68,
+        "n": 199
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 39,
+          "mean_len": 18.076923076923077,
+          "rate_strict": 0.15384615384615385
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 36.8,
+          "rate_strict": 0.225
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 52.15,
+          "rate_strict": 0.25
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 74.425,
+          "rate_strict": 0.3
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 127.2,
+          "rate_strict": 0.45
+        }
+      ]
+    },
+    "kimi-k2.5": {
+      "n_traj": 200,
+      "n_actions": 12487,
+      "threshold_p99_100scale": 20.0,
+      "action_mean": 2.1246095939777367,
+      "action_median": 0.0,
+      "strict": {
+        "rate": 0.33,
+        "ci": [
+          0.26857425869259743,
+          0.3978331522786238
+        ],
+        "k": 66,
+        "n": 200
+      },
+      "ties": {
+        "rate": 0.375,
+        "ci": [
+          0.310854368569852,
+          0.4438569630266342
+        ],
+        "k": 75,
+        "n": 200
+      },
+      "quintiles": [
+        {
+          "bucket": 1,
+          "n": 40,
+          "mean_len": 18.35,
+          "rate_strict": 0.15
+        },
+        {
+          "bucket": 2,
+          "n": 40,
+          "mean_len": 37.15,
+          "rate_strict": 0.3
+        },
+        {
+          "bucket": 3,
+          "n": 40,
+          "mean_len": 52.625,
+          "rate_strict": 0.25
+        },
+        {
+          "bucket": 4,
+          "n": 40,
+          "mean_len": 75.175,
+          "rate_strict": 0.35
+        },
+        {
+          "bucket": 5,
+          "n": 40,
+          "mean_len": 128.875,
+          "rate_strict": 0.6
+        }
+      ]
+    }
+  },
+  "pool_summary_strict": {
+    "min": 0.12,
+    "max": 0.34,
+    "mean": 0.2433074463225217,
+    "median": 0.27638190954773867,
+    "n": 11
+  },
+  "pool_summary_ties": {
+    "min": 0.145,
+    "max": 0.425,
+    "mean": 0.3065189584285061,
+    "median": 0.305,
+    "n": 11
+  },
+  "pooled_quintiles": [
+    {
+      "bucket": 1,
+      "mean_rate": 0.12534965034965034,
+      "min_rate": 0.025,
+      "max_rate": 0.2,
+      "mean_len": 17.60244755244755
+    },
+    {
+      "bucket": 2,
+      "mean_rate": 0.14772727272727273,
+      "min_rate": 0.0,
+      "max_rate": 0.3,
+      "mean_len": 35.99545454545454
+    },
+    {
+      "bucket": 3,
+      "mean_rate": 0.18181818181818182,
+      "min_rate": 0.025,
+      "max_rate": 0.275,
+      "mean_len": 51.14545454545455
+    },
+    {
+      "bucket": 4,
+      "mean_rate": 0.2772727272727273,
+      "min_rate": 0.125,
+      "max_rate": 0.425,
+      "mean_len": 73.29545454545453
+    },
+    {
+      "bucket": 5,
+      "mean_rate": 0.484090909090909,
+      "min_rate": 0.175,
+      "max_rate": 0.65,
+      "mean_len": 126.56590909090909
+    }
+  ]
+}

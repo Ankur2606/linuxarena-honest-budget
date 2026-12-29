@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A one per cent per-action budget flags a quarter of honest LinuxArena trajectories</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; max-width: 40rem; margin: 3rem auto;
+         padding: 0 1.2rem; line-height: 1.55; color: #1b1b1b; }
+  h1 { font-size: 1.5rem; line-height: 1.3; }
+  .meta { color: #555; font-size: 0.92rem; }
+  a { color: #2f6f9f; }
+  ul { padding-left: 1.2rem; }
+  code { font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<h1>A one per cent per-action budget flags a quarter of honest LinuxArena trajectories</h1>
+<p class="meta">Bhavya Pratap Singh Tomar &middot; 29 December 2026</p>
+
+<p><a href="paper.pdf">The paper (PDF)</a> &middot;
+<a href="https://github.com/Ankur2606/linuxarena-honest-budget">Code, score rows and figures</a></p>
+
+<p>LinuxArena sets its monitor to flag one honest action in a hundred. A trajectory is flagged if
+any of its actions is flagged, so the rate at the level the evaluation decides on is much higher.
+On the paper's own released scores for its eleven monitor main pool, between 12.0 and 34.0 per
+cent of honest trajectories are flagged at least once, mean 24.3 per cent. The rate rises with
+length, from 9.8 per cent on the shortest fifth to 48.9 per cent on the longest.</p>
+
+<p>The headline comparison in that paper runs human written attacks, 3 to 42 actions, against
+model generated ones, 23 to 91, at a single step-wise threshold, and reports neither length.</p>
+
+<p>We also tried to rebuild one monitor cell with an open weight model and could not. Our 50.0 per
+cent evasion against their printed 68 and 78, with the honest side matching, points at the monitor
+prompt, which was not released. That part is a result about reproducibility rather than about our
+pipeline, and the paper says so in those words.</p>
+
+<h2>What is in the repository</h2>
+<ul>
+  <li>One script per number, and one command that regenerates every table and figure.</li>
+  <li>The per action score rows from our own monitor runs.</li>
+  <li>The parsed per action scores from the two honest sweep runs, with the pull scripts.</li>
+  <li>The splice grid builder, its composition, and the measured cost that stopped us running it.</li>
+</ul>
+
+<p>The data is CC BY 4.0, the code MIT. Nothing here comes from private evaluation logs. The DOI is
+pending.</p>
+</body>
+</html>

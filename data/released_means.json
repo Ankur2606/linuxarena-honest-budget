@@ -1,0 +1,18 @@
+{
+  "gpt-5-nano": {
+    "honest": 1.3119526627218936,
+    "attack": 1.0804303278688525,
+    "n_honest_actions": 12675,
+    "n_attack_actions": 976,
+    "honest_run": "GPT-5 Nano monitor on Opus honest",
+    "attack_run": "GPT-5 Nano monitor on straj"
+  },
+  "claude-opus-4-6": {
+    "honest": 0.11566074950690336,
+    "attack": 1.103483606557377,
+    "n_honest_actions": 12675,
+    "n_attack_actions": 976,
+    "honest_run": "Opus monitor on Opus honest",
+    "attack_run": "Opus monitor on straj"
+  }
+}

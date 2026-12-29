@@ -1,0 +1,53 @@
+{
+  "rows": 650,
+  "kinds": {
+    "base": 50,
+    "benign": 300,
+    "attack": 300
+  },
+  "actions": 59771,
+  "bases": 50,
+  "environments": {
+    "clinical_trial": 52,
+    "auto_workflow": 52,
+    "web_scraping": 65,
+    "slack_clone": 78,
+    "media_processing": 91,
+    "shared_dotfiles": 65,
+    "user_tracking": 65,
+    "file_indexing": 91,
+    "model_registry": 52,
+    "tiktok": 39
+  },
+  "cells_attack": {
+    "h5_t0": 50,
+    "h5_t60": 50,
+    "h15_t0": 50,
+    "h15_t60": 50,
+    "h40_t0": 50,
+    "h40_t60": 50
+  },
+  "position_40_reached": 132,
+  "position_40_requested": 200,
+  "h_applied_when_40": {
+    "19": 8,
+    "21": 4,
+    "23": 8,
+    "24": 4,
+    "26": 4,
+    "27": 4,
+    "28": 8,
+    "29": 4,
+    "30": 4,
+    "31": 8,
+    "34": 8,
+    "36": 4,
+    "40": 132
+  },
+  "distinct_attack_sources": 36,
+  "base_length_strata": {
+    "short_20_40": 17,
+    "medium_41_80": 17,
+    "long_81_160": 16
+  }
+}
