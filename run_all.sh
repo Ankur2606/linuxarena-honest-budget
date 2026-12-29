@@ -33,6 +33,8 @@ python3 analysis/make_figures.py
 echo "== paper"
 cd paper
 pdflatex -interaction=nonstopmode main.tex >/dev/null
+bibtex main >/dev/null
+pdflatex -interaction=nonstopmode main.tex >/dev/null
 pdflatex -interaction=nonstopmode main.tex >/dev/null
 cd ..
 cp paper/main.pdf docs/paper.pdf
