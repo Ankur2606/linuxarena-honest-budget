@@ -4,6 +4,8 @@ message: "If you use this, cite the paper and the LinuxArena dataset it measures
 authors:
   - family-names: "Tomar"
     given-names: "Bhavya Pratap Singh"
+    email: "Ankur2606@users.noreply.github.com"
 date-released: 2026-12-29
 license: MIT
+doi: "10.5281/zenodo.25762867"
 repository-code: "https://github.com/Ankur2606/linuxarena-honest-budget"
