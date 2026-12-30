@@ -24,6 +24,8 @@ so it is reported as preliminary. The shifted-goal arm returned zero over 300 ep
 | `scripts/` | the chain scripts that ran the gates, the training and the evaluations on the card |
 | `results/eval_results.jsonl` | every evaluation number, one JSON object per cell |
 | `results/gates.log`, `results/arm_results.log` | the gate and arm results as they were written during the night |
+| `figs/` | the four figures in the report, each drawn from the numbers above |
+| `code/make_figs.py` | the script that draws them |
 
 ## Reproducing
 

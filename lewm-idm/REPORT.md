@@ -10,7 +10,10 @@ expert demonstrations without any new data, moves shifted-goal success from 23.9
 nothing. Both are 2026, both build on LeWM, and nobody has run them under one harness.
 
 This is an attempt to do that on a single MI300X. It produced a usable instrument and an inconclusive
-result, and the honest summary is that the two halves deserve very different levels of trust.
+result, and the honest summary is that the two halves deserve very different levels of trust. Figure 1
+shows how the pieces fit: one replay, one head, and two separate ways of scoring the result.
+
+![Figure 1. How the study is built. The head reads two pairs of latents with shared weights and is thrown away before planning, so both arms plan with exactly the same modules.](figs/fig1_architecture.png){width=100%}
 
 ## The instrument, which is the solid half
 
@@ -32,6 +35,8 @@ Scored on our harness, at 300 episodes and seed 42:
 | released LeWM, published | 0.98 | 0.53 |
 | released LeWM, our harness | 87.0 | 42.67 |
 
+![Figure 2. Published numbers against the same released weights scored on our harness.](figs/fig2_harness.png){width=62%}
+
 About ten points low at both horizons, with the ordering and the drop from horizon 5 to horizon 10 intact.
 That is the useful statement: the harness is good enough to compare two models inside it, and not good
 enough to make absolute claims against a paper. Everything below is a comparison inside the harness.
@@ -51,6 +56,8 @@ time compute is unchanged.
 | 3074 | 4.67 | 12.33 | +7.67 |
 | mean | 4.89 | 9.0 | +4.11 |
 
+![Figure 3. Each line is one seed, joined from its stock score to its treated score. Seed 3072 is the one that goes the wrong way.](figs/fig3_paired.png){width=62%}
+
 The arm wins two seeds of three and gains 4.11 points on the mean. It is also not a result. The spread
 across seeds is 3.3 points on the stock side and 6.3 on the treated side, both wider than the effect, and
 three pairs cannot separate a 4 point effect from a 6 point seed distribution. Both sides are also
@@ -58,6 +65,8 @@ undertrained by a factor of roughly a hundred: 8,000 steps at batch 64 is 512,00
 million window epoch, so a quarter of one epoch, against the thirty epochs the published results use. The
 released weights score 42.67 at this horizon and our best model scores 12.33, so the comparison is being
 taken at a level where the models can barely plan at all.
+
+![Figure 4. The two seed distributions against the size of the effect. The error bars are one standard deviation across three seeds, and they overlap.](figs/fig4_spread.png){width=62%}
 
 Five more seeds were started to tighten the interval and were stopped before finishing, because tightening a
 measurement taken in the wrong regime is not worth the hours. That judgement is mine and it is the reason
